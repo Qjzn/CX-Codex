@@ -657,7 +657,8 @@ export function createServer(options: ServerOptions = {}): ServerInstance {
         next()
         return
       }
-      res.type(sourcePath)
+      // 修复：res.type() 需要 MIME 类型或扩展名，传入完整路径会把路径当字面值写入 Content-Type
+      res.type(extname(sourcePath))
       res.setHeader('Content-Encoding', 'br')
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
       res.vary('Accept-Encoding')
